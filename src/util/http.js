@@ -73,14 +73,12 @@ export async function getRenderableImages(meta) {
   return images;
 }
 
-export async function getEventDetails(meta, eventId) {
+export async function getEventDetails({ signal, eventId }) {
   console.log(
     `http - getEventDetails - getting event details for the event - eventId: ${eventId}`
   );
 
-  const response = await fetch(BASE_URL + "/events/" + eventId, {
-    signal: meta.signal,
-  });
+  const response = await fetch(BASE_URL + "/events/" + eventId, { signal });
 
   if (!response.ok) {
     const error = new Error("fetching event details failed");

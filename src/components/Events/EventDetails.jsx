@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { useParams, useNavigate, Link, Outlet } from "react-router-dom";
+import {
+  useParams,
+  useNavigate,
+  useNavigation,
+  Link,
+  Outlet,
+} from "react-router-dom";
 import { useQuery, useMutation } from "@tanstack/react-query";
 
 import Header from "../Header.jsx";
@@ -20,10 +26,11 @@ export default function EventDetails() {
 
   const { id: eventId } = useParams();
   const navigate = useNavigate();
+  const navigation = useNavigation();
 
   const { data, isPending, isError, error } = useQuery({
     queryKey: ["event", { eventId }],
-    queryFn: (meta) => getEventDetails(meta, eventId),
+    queryFn: ({ signal }) => getEventDetails({ signal, eventId }),
   });
 
   const {
@@ -117,10 +124,13 @@ export default function EventDetails() {
         <article id="event-details">
           <header>
             <h1>{data.title}</h1>
-            <nav>
-              <button onClick={handleStartDelete}>Delete</button>
-              <Link to="edit">Edit</Link>
-            </nav>
+            {navigation.state !== "loading" && (
+              <nav>
+                <button onClick={handleStartDelete}>Delete</button>
+                <Link to="edit">Edit</Link>
+              </nav>
+            )}
+            {navigation.state === "loading" && <p>loading...</p>}
           </header>
           <div id="event-details-content">
             <img src={BASE_URL + "/" + data.image} alt={data.title} />
