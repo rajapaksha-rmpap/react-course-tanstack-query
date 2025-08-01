@@ -6,10 +6,12 @@ import EventItem from "./EventItem.jsx";
 
 import { getEvents } from "../../util/http.js";
 
+const MAX_RECENT_EVENTS = 3;
+
 export default function NewEventsSection() {
   const { data, isPending, isError, error } = useQuery({
-    queryKey: ["events"],
-    queryFn: getEvents,
+    queryKey: ["events", { max: MAX_RECENT_EVENTS }],
+    queryFn: ({ signal, queryKey }) => getEvents({ signal, ...queryKey[1] }),
   });
 
   let content;

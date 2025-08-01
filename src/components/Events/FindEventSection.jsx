@@ -14,7 +14,7 @@ export default function FindEventSection() {
   // use isLoading instead of isPending; isPending remains true if the query is disabled
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["events", { searchPrompt }],
-    queryFn: (meta) => getEvents(meta, searchPrompt),
+    queryFn: ({ signal, queryKey }) => getEvents({ signal, ...queryKey[1] }),
     enabled: searchPrompt !== undefined,
   });
 

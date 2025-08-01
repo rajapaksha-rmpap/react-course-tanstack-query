@@ -5,20 +5,26 @@ export default queryClient;
 
 export const BASE_URL = "http://localhost:3000";
 
-export async function getEvents(meta, searchPrompt) {
-  console.log(meta);
-  console.log(searchPrompt);
+export async function getEvents({ max, searchPrompt, signal }) {
+  console.log(
+    `http - getEvents - fetching events with max:${max}, searchPrompt: ${searchPrompt}`
+  );
 
   let url = BASE_URL + "/events";
-  if (searchPrompt) {
+  if (max && searchPrompt) {
+    url += "?max=" + max + "&search=" + searchPrompt;
+  } else if (max) {
+    url += "?max=" + max;
+  } else if (searchPrompt) {
     url += "?search=" + searchPrompt;
   }
-  const response = await fetch(url, { signal: meta.signal });
+  const response = await fetch(url, { signal });
 
   if (!response.ok) {
-    const error = new Error("An error occurred while fetching the events");
+    const error = new Error("fetching events failed");
     error.code = response.status;
     error.info = await response.json();
+    console.log(error);
     throw error;
   }
 
