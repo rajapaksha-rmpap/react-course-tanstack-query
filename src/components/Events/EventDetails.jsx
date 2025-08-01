@@ -25,6 +25,7 @@ export default function EventDetails() {
     queryKey: ["event", { eventId }],
     queryFn: (meta) => getEventDetails(meta, eventId),
   });
+
   const {
     mutate,
     isPending: isDeletionPending,
@@ -100,11 +101,18 @@ export default function EventDetails() {
       </Header>
       {isError && (
         <ErrorBlock
-          title="Something went wrong"
-          message={error.info?.message || "Couldn't load the event details"}
+          title="Loading event details failed"
+          message={
+            error.info?.message ||
+            "Something went wrong. Please try again later."
+          }
         />
       )}
-      {isPending && <LoadingIndicator />}
+      {isPending && (
+        <div className="center">
+          <LoadingIndicator />
+        </div>
+      )}
       {data && (
         <article id="event-details">
           <header>

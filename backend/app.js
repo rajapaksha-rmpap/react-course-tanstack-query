@@ -110,6 +110,7 @@ app.post("/events", async (req, res) => {
 });
 
 app.put("/events/:id", async (req, res) => {
+  console.log(req.body);
   const { id } = req.params;
   const { event } = req.body;
 

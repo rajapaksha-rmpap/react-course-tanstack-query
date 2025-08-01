@@ -107,3 +107,27 @@ export async function deleteEvent(eventId) {
 
   console.log("event deletion successful");
 }
+
+export async function updateEvent({ eventId, eventData }) {
+  console.log(`http - updateEvent - updating the event (eventId: ${eventId})`);
+
+  const response = await fetch(BASE_URL + "/events/" + eventId, {
+    method: "PUT",
+    body: JSON.stringify({ event: eventData }),
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+
+  if (!response.ok) {
+    const error = new Error("updating event failed");
+    error.code = response.status;
+    error.info = await response.json();
+    console.log(error);
+    throw error;
+  }
+
+  const { event } = await response.json();
+  console.log("http - updateEvent - event update is successful");
+  return event;
+}
